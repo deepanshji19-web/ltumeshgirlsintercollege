@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - Lt.Umesh College</title>
+    <style>
+	
+	
+        /* --- TOP HEADER (Flexbox Applied) --- */
+        header {
+            background: #0077b6;
+            color: white;
+            padding: 20px;
+        }
+        #top {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        #logo {
+            height: 120px;
+            width: auto;
+            border-radius: 50%;
+            border: 3px solid white;
+        }
+	
+	
+	
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+        body { background: #f0f4f8; color: #333; padding: 20px; }
+        .dashboard-container { max-width: 1100px; margin: 0 auto; }
+        .dash-header { background: #023e8a; color: white; padding: 20px; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .header-buttons { display: flex; gap: 10px; }
+        .logout-btn { background: #ef4444; color: white; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; font-weight: bold; }
+        .print-btn { background: #10b981; color: white; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; font-weight: bold; }
+        .grid-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .card { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); border-top: 4px solid #0077b6; }
+        .card h3 { color: #023e8a; margin-bottom: 15px; border-bottom: 1px solid #e2e8f0; padding-bottom: 5px; }
+        .info-row { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 15px; }
+        .info-label { font-weight: bold; color: #64748b; }
+        .progress-bar-bg { background: #e2e8f0; border-radius: 10px; height: 15px; margin-top: 10px; overflow: hidden; }
+        .progress-bar-fill { background: #10b981; height: 100%; width: 0%; text-align: center; color: white; font-size: 11px; line-height: 15px; font-weight: bold; transition: width 0.5s; }
+        .edit-form-card { grid-column: 1 / -1; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); border-top: 4px solid #f59e0b; }
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-top: 15px; }
+        .form-group { display: flex; flex-direction: column; }
+        .form-group label { font-weight: bold; margin-bottom: 5px; color: #475569; }
+        .form-group input { padding: 8px; border: 1px solid #cbd5e1; border-radius: 5px; }
+        .save-btn { background: #f59e0b; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-weight: bold; margin-top: 15px; width: 100%; }
+        @media print { body { background: white; padding: 0; } .header-buttons, .edit-form-card { display: none !important; } .card { box-shadow: none !important; border: 1px solid #ccc !important; } }
+    </style>
+</head>
+<body>
+  <header>
+        <div id="top">
+            <img id="logo" src="https://i.ibb.co/q3ZwccMw/logo.png" alt="logo"/>
+            <div id="School">
+                <h1>LT.UMESH GIRL'S INTER COLLEGE</h1>
+                <p>Address-: Chakhanuman Ganj Muradabad, Unnao, Uttar Pradesh (209869)</p>
+                <p>Life Rule-: Vision, Passion, Action</p>
+            </div>
+        </div>
+    </header>
+
+<div class="dashboard-container">
+    <div class="dash-header">
+        <div>
+            <h2 id="welcomeMsg">Welcome, Student!</h2>
+            <p>Lt.Umesh Girl's Inter College Student Portal</p>
+        </div>
+        <div class="header-buttons">
+            <button class="print-btn" onclick="printDashboard()">Print Profile</button>
+            <button class="logout-btn" onclick="logoutStudent()"><a style="color:white; text-decoration:none;"  href="index.html">Logout</a></button>
+        </div>
+    </div>
+
+    <div class="grid-container">
+        <div class="card">
+            <h3>Student Profile</h3>
+            <div class="info-row"><span class="info-label">Roll No (ID):</span><span id="displayRoll">Not Set</span></div>
+            <div class="info-row"><span class="info-label">Class:</span><span id="displayClass">Not Set</span></div>
+            <div class="info-row"><span class="info-label">Father's Name:</span><span id="displayFather">Not Set</span></div>
+        </div>
+
+        <div class="card" style="border-top-color: #10b981;">
+            <h3>My Attendance & Marks</h3>
+            <p><b>Your Live Attendance:</b></p>
+            <div class="progress-bar-bg"><div class="progress-bar-fill" id="liveAttendance">0%</div></div>
+            <br>
+            <div class="info-row"><span class="info-label">Exam Rank:</span><span id="liveRank" style="color: #10b981; font-weight: bold;">Loading...</span></div>
+        </div>
+
+        <div class="card" style="border-top-color: #ef4444;">
+            <h3>Fee Management</h3>
+            <div class="info-row"><span class="info-label">Quarter-1 Tuition Fee:</span><span id="liveFees" style="font-weight: bold; color: #ef4444;">Loading...</span></div>
+            <div class="info-row"><span class="info-label">Status Check:</span><span style="color: green; font-weight: bold;">Verified &#9989;</span></div>
+        </div>
+
+        <div class="card" style="border-top-color: #f59e0b; grid-column: 1 / -1;" id="noticeBox">
+            <h3>School Announcements</h3>
+            <p>No active notices broadcasted.</p>
+        </div>
+
+        <div class="edit-form-card">
+            <h3>Step 1: Set Your Profile & Roll Number to Load Report Card</h3>
+            <form id="profileForm" onsubmit="saveProfileData(event)">
+                <div class="form-grid">
+                    <div class="form-group"><label>Your Roll Number (e.g., 101):</label><input type="text" id="inputRoll" required placeholder="Must match with teacher's entry"></div>
+                    <div class="form-group"><label>Class Name:</label><input type="text" id="inputClass" required></div>
+                    <div class="form-group"><label>Father's Name:</label><input type="text" id="inputFather" required></div>
+                </div>
+                <button type="submit" class="save-btn">Connect & Save Profile</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        let name = localStorage.getItem("loggedInStudent");
+        if (name) {
+            document.getElementById("welcomeMsg").innerText = "Welcome, " + name.charAt(0).toUpperCase() + name.slice(1) + "!";
+            loadProfileData(); 
+        } else {
+            alert("Please login first!"); window.location.href = "index.html";
+        }
+    });
+
+    // MASTER DATABASE SE SIRF APNA DATA NIKALNA
+    function syncWithMasterDatabase(studentRoll) {
+        let masterDB = JSON.parse(localStorage.getItem("schoolMasterDatabase")) || {};
+        
+        // Agar is roll number ka data teacher ne bhara hai
+        if (masterDB[studentRoll]) {
+            let myData = masterDB[studentRoll];
+
+            // Update Attendance
+            document.getElementById("liveAttendance").style.width = myData.attendance + "%";
+            document.getElementById("liveAttendance").innerText = myData.attendance + "%";
+
+            // Update Rank
+            document.getElementById("liveRank").innerText = myData.rank;
+
+            // Update Fees
+            document.getElementById("liveFees").innerHTML = myData.fees;
+        } else {
+            // Agar data nahi mila
+            document.getElementById("liveAttendance").style.width = "0%";
+            document.getElementById("liveAttendance").innerText = "0%";
+            document.getElementById("liveRank").innerText = "Data Not Released";
+            document.getElementById("liveFees").innerText = "No Record Found";
+        }
+
+        // Common Notice board sabke liye same load hoga
+        let notices = JSON.parse(localStorage.getItem("liveSchoolNotices")) || [];
+        let nb = document.getElementById("noticeBox");
+        if(notices.length > 0) {
+            nb.innerHTML = "<h3>School Announcements</h3>";
+            notices.forEach(n => { nb.innerHTML += `<p style='font-size:13px; color:#64748b; margin-top:10px;'><b>Date: ${n.date}</b></p><p>${n.text}</p>`; });
+        }
+    }
+
+    function saveProfileData(e) {
+        e.preventDefault();
+        let rollVal = document.getElementById("inputRoll").value.trim();
+        let data = { roll: rollVal, className: document.getElementById("inputClass").value, father: document.getElementById("inputFather").value };
+        
+        localStorage.setItem("savedStudentProfile", JSON.stringify(data));
+        alert("Profile Sync Successful!");
+        loadProfileData();
+    }
+
+    function loadProfileData() {
+        let saved = JSON.parse(localStorage.getItem("savedStudentProfile"));
+        if (saved) {
+            document.getElementById("displayRoll").innerText = saved.roll;
+            document.getElementById("displayClass").innerText = saved.className;
+            document.getElementById("displayFather").innerText = saved.father;
+            
+            document.getElementById("inputRoll").value = saved.roll;
+            document.getElementById("inputClass").value = saved.className;
+            document.getElementById("inputFather").value = saved.father;
+
+            // Roll number milte hi data sync karlo master database se!
+            syncWithMasterDatabase(saved.roll);
+        }
+    }
+
+    function printDashboard() { window.print(); }
+    function logoutStudent() { localStorage.removeItem("loggedInStudent"); window.location.href = "index.html"; }
+</script>
+</body>
+</html>
